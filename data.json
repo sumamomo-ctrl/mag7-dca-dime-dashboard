@@ -1,4 +1,1542 @@
-[... earlier output omitted: 1539 lines, 27251 characters dropped from the start ...]
+{
+ "meta": {
+  "source": "Yahoo Finance via yfinance 1.8.0 (daily); cross-checked against query1.finance.yahoo.com/v8/finance/chart (identical closes, max diff 0.0)",
+  "retrieved": "2026-12-12",
+  "tickers": [
+   "GOOG",
+   "AMZN",
+   "AAPL",
+   "META",
+   "MSFT",
+   "NVDA",
+   "TSLA"
+  ],
+  "names": {
+   "GOOG": "Alphabet",
+   "AMZN": "Amazon",
+   "AAPL": "Apple",
+   "META": "Meta Platforms",
+   "MSFT": "Microsoft",
+   "NVDA": "Nvidia",
+   "TSLA": "Tesla"
+  },
+  "dca_rule": "First US trading day of each month, Jan 2022 .. Dec 2026 = 60 installments of 1,000 THB per stock",
+  "installments": 60,
+  "valuation_date": "2026-12-11 (latest close; US market closed Sat 12 Dec 2026)",
+  "price_fields": {
+   "close": "Yahoo 'Close': split-adjusted, NOT dividend-adjusted. Use for share count (shares = USD invested / close) and for market valuation (shares x close on valuation date). Reflects price return only; cash dividends are not included.",
+   "adj_close": "Yahoo 'Adj Close': split- and dividend-adjusted. Can be used for an approximate total-return (dividends reinvested) view. Note share counts computed from adj_close are synthetic."
+  },
+  "fx_field": "THB=X daily Close = THB per 1 USD (Yahoo market rate, mid-market proxy). Dime!'s FX spread is not published, so no spread is applied in the data.",
+  "splits_in_window": {
+   "GOOG": [
+    {
+     "date": "2022-07-18",
+     "ratio": 20.0
+    }
+   ],
+   "AMZN": [
+    {
+     "date": "2022-06-06",
+     "ratio": 20.0
+    }
+   ],
+   "AAPL": [],
+   "META": [],
+   "MSFT": [],
+   "NVDA": [
+    {
+     "date": "2024-06-10",
+     "ratio": 10.0
+    }
+   ],
+   "TSLA": [
+    {
+     "date": "2022-08-25",
+     "ratio": 3.0
+    }
+   ]
+  },
+  "dividends_since_first_dca": {
+   "GOOG": [
+    {
+     "ex_date": "2024-06-10",
+     "amount_usd": 0.2
+    },
+    {
+     "ex_date": "2024-09-09",
+     "amount_usd": 0.2
+    },
+    {
+     "ex_date": "2024-12-09",
+     "amount_usd": 0.2
+    },
+    {
+     "ex_date": "2025-03-10",
+     "amount_usd": 0.2
+    },
+    {
+     "ex_date": "2025-06-09",
+     "amount_usd": 0.21
+    },
+    {
+     "ex_date": "2025-09-08",
+     "amount_usd": 0.21
+    },
+    {
+     "ex_date": "2025-12-08",
+     "amount_usd": 0.21
+    },
+    {
+     "ex_date": "2026-03-09",
+     "amount_usd": 0.21
+    },
+    {
+     "ex_date": "2026-06-08",
+     "amount_usd": 0.22
+    },
+    {
+     "ex_date": "2026-09-04",
+     "amount_usd": 0.22
+    },
+    {
+     "ex_date": "2026-12-07",
+     "amount_usd": 0.22
+    }
+   ],
+   "AMZN": [],
+   "AAPL": [
+    {
+     "ex_date": "2022-02-04",
+     "amount_usd": 0.22
+    },
+    {
+     "ex_date": "2022-05-06",
+     "amount_usd": 0.23
+    },
+    {
+     "ex_date": "2022-08-05",
+     "amount_usd": 0.23
+    },
+    {
+     "ex_date": "2022-11-04",
+     "amount_usd": 0.23
+    },
+    {
+     "ex_date": "2023-02-10",
+     "amount_usd": 0.23
+    },
+    {
+     "ex_date": "2023-05-12",
+     "amount_usd": 0.24
+    },
+    {
+     "ex_date": "2023-08-11",
+     "amount_usd": 0.24
+    },
+    {
+     "ex_date": "2023-11-10",
+     "amount_usd": 0.24
+    },
+    {
+     "ex_date": "2024-02-09",
+     "amount_usd": 0.24
+    },
+    {
+     "ex_date": "2024-05-10",
+     "amount_usd": 0.25
+    },
+    {
+     "ex_date": "2024-08-12",
+     "amount_usd": 0.25
+    },
+    {
+     "ex_date": "2024-11-08",
+     "amount_usd": 0.25
+    },
+    {
+     "ex_date": "2025-02-10",
+     "amount_usd": 0.25
+    },
+    {
+     "ex_date": "2025-05-12",
+     "amount_usd": 0.26
+    },
+    {
+     "ex_date": "2025-08-11",
+     "amount_usd": 0.26
+    },
+    {
+     "ex_date": "2025-11-10",
+     "amount_usd": 0.26
+    },
+    {
+     "ex_date": "2026-02-09",
+     "amount_usd": 0.26
+    },
+    {
+     "ex_date": "2026-05-11",
+     "amount_usd": 0.27
+    },
+    {
+     "ex_date": "2026-08-10",
+     "amount_usd": 0.27
+    },
+    {
+     "ex_date": "2026-11-12",
+     "amount_usd": 0.27
+    }
+   ],
+   "META": [
+    {
+     "ex_date": "2024-02-21",
+     "amount_usd": 0.5
+    },
+    {
+     "ex_date": "2024-06-14",
+     "amount_usd": 0.5
+    },
+    {
+     "ex_date": "2024-09-16",
+     "amount_usd": 0.5
+    },
+    {
+     "ex_date": "2024-12-16",
+     "amount_usd": 0.5
+    },
+    {
+     "ex_date": "2025-03-14",
+     "amount_usd": 0.525
+    },
+    {
+     "ex_date": "2025-06-16",
+     "amount_usd": 0.525
+    },
+    {
+     "ex_date": "2025-09-22",
+     "amount_usd": 0.525
+    },
+    {
+     "ex_date": "2025-12-15",
+     "amount_usd": 0.525
+    },
+    {
+     "ex_date": "2026-03-16",
+     "amount_usd": 0.525
+    },
+    {
+     "ex_date": "2026-06-15",
+     "amount_usd": 0.525
+    },
+    {
+     "ex_date": "2026-09-21",
+     "amount_usd": 0.525
+    }
+   ],
+   "MSFT": [
+    {
+     "ex_date": "2022-02-16",
+     "amount_usd": 0.62
+    },
+    {
+     "ex_date": "2022-05-18",
+     "amount_usd": 0.62
+    },
+    {
+     "ex_date": "2022-08-17",
+     "amount_usd": 0.62
+    },
+    {
+     "ex_date": "2022-11-16",
+     "amount_usd": 0.68
+    },
+    {
+     "ex_date": "2023-02-15",
+     "amount_usd": 0.68
+    },
+    {
+     "ex_date": "2023-05-17",
+     "amount_usd": 0.68
+    },
+    {
+     "ex_date": "2023-08-16",
+     "amount_usd": 0.68
+    },
+    {
+     "ex_date": "2023-11-15",
+     "amount_usd": 0.75
+    },
+    {
+     "ex_date": "2024-02-14",
+     "amount_usd": 0.75
+    },
+    {
+     "ex_date": "2024-05-15",
+     "amount_usd": 0.75
+    },
+    {
+     "ex_date": "2024-08-15",
+     "amount_usd": 0.75
+    },
+    {
+     "ex_date": "2024-11-21",
+     "amount_usd": 0.83
+    },
+    {
+     "ex_date": "2025-02-20",
+     "amount_usd": 0.83
+    },
+    {
+     "ex_date": "2025-05-15",
+     "amount_usd": 0.83
+    },
+    {
+     "ex_date": "2025-08-21",
+     "amount_usd": 0.83
+    },
+    {
+     "ex_date": "2025-11-20",
+     "amount_usd": 0.91
+    },
+    {
+     "ex_date": "2026-02-19",
+     "amount_usd": 0.91
+    },
+    {
+     "ex_date": "2026-05-21",
+     "amount_usd": 0.91
+    },
+    {
+     "ex_date": "2026-08-20",
+     "amount_usd": 0.91
+    },
+    {
+     "ex_date": "2026-11-19",
+     "amount_usd": 0.98
+    }
+   ],
+   "NVDA": [
+    {
+     "ex_date": "2022-03-02",
+     "amount_usd": 0.004
+    },
+    {
+     "ex_date": "2022-06-08",
+     "amount_usd": 0.004
+    },
+    {
+     "ex_date": "2022-09-07",
+     "amount_usd": 0.004
+    },
+    {
+     "ex_date": "2022-11-30",
+     "amount_usd": 0.004
+    },
+    {
+     "ex_date": "2023-03-07",
+     "amount_usd": 0.004
+    },
+    {
+     "ex_date": "2023-06-07",
+     "amount_usd": 0.004
+    },
+    {
+     "ex_date": "2023-09-06",
+     "amount_usd": 0.004
+    },
+    {
+     "ex_date": "2023-12-05",
+     "amount_usd": 0.004
+    },
+    {
+     "ex_date": "2024-03-05",
+     "amount_usd": 0.004
+    },
+    {
+     "ex_date": "2024-06-11",
+     "amount_usd": 0.01
+    },
+    {
+     "ex_date": "2024-09-12",
+     "amount_usd": 0.01
+    },
+    {
+     "ex_date": "2024-12-05",
+     "amount_usd": 0.01
+    },
+    {
+     "ex_date": "2025-03-12",
+     "amount_usd": 0.01
+    },
+    {
+     "ex_date": "2025-06-11",
+     "amount_usd": 0.01
+    },
+    {
+     "ex_date": "2025-09-11",
+     "amount_usd": 0.01
+    },
+    {
+     "ex_date": "2025-12-04",
+     "amount_usd": 0.01
+    },
+    {
+     "ex_date": "2026-03-11",
+     "amount_usd": 0.01
+    },
+    {
+     "ex_date": "2026-06-04",
+     "amount_usd": 0.25
+    },
+    {
+     "ex_date": "2026-09-10",
+     "amount_usd": 0.25
+    },
+    {
+     "ex_date": "2026-12-02",
+     "amount_usd": 0.25
+    }
+   ],
+   "TSLA": []
+  }
+ },
+ "dca": [
+  {
+   "n": 1,
+   "date": "2022-01-03",
+   "usd_thb": 33.111,
+   "prices": {
+    "GOOG": {
+     "close": 145.074493,
+     "adj_close": 143.601074
+    },
+    "AMZN": {
+     "close": 170.404495,
+     "adj_close": 170.404495
+    },
+    "AAPL": {
+     "close": 182.009995,
+     "adj_close": 177.651428
+    },
+    "META": {
+     "close": 338.540009,
+     "adj_close": 335.328308
+    },
+    "MSFT": {
+     "close": 334.75,
+     "adj_close": 321.235992
+    },
+    "NVDA": {
+     "close": 30.121,
+     "adj_close": 29.944719
+    },
+    "TSLA": {
+     "close": 399.926666,
+     "adj_close": 399.926666
+    }
+   }
+  },
+  {
+   "n": 2,
+   "date": "2022-02-01",
+   "usd_thb": 33.194,
+   "prices": {
+    "GOOG": {
+     "close": 137.878494,
+     "adj_close": 136.478149
+    },
+    "AMZN": {
+     "close": 151.193497,
+     "adj_close": 151.193497
+    },
+    "AAPL": {
+     "close": 174.610001,
+     "adj_close": 170.42865
+    },
+    "META": {
+     "close": 319.0,
+     "adj_close": 315.973724
+    },
+    "MSFT": {
+     "close": 308.76001,
+     "adj_close": 296.295135
+    },
+    "NVDA": {
+     "close": 24.638,
+     "adj_close": 24.493814
+    },
+    "TSLA": {
+     "close": 310.416656,
+     "adj_close": 310.416656
+    }
+   }
+  },
+  {
+   "n": 3,
+   "date": "2022-03-01",
+   "usd_thb": 32.647999,
+   "prices": {
+    "GOOG": {
+     "close": 134.167999,
+     "adj_close": 132.805328
+    },
+    "AMZN": {
+     "close": 151.141998,
+     "adj_close": 151.141998
+    },
+    "AAPL": {
+     "close": 163.199997,
+     "adj_close": 159.494797
+    },
+    "META": {
+     "close": 203.490005,
+     "adj_close": 201.55954
+    },
+    "MSFT": {
+     "close": 294.950012,
+     "adj_close": 283.62793
+    },
+    "NVDA": {
+     "close": 23.476999,
+     "adj_close": 23.339607
+    },
+    "TSLA": {
+     "close": 288.123322,
+     "adj_close": 288.123322
+    }
+   }
+  },
+  {
+   "n": 4,
+   "date": "2022-04-01",
+   "usd_thb": 33.237999,
+   "prices": {
+    "GOOG": {
+     "close": 140.699997,
+     "adj_close": 139.271011
+    },
+    "AMZN": {
+     "close": 163.559998,
+     "adj_close": 163.559998
+    },
+    "AAPL": {
+     "close": 174.309998,
+     "adj_close": 170.352585
+    },
+    "META": {
+     "close": 224.850006,
+     "adj_close": 222.716888
+    },
+    "MSFT": {
+     "close": 309.420013,
+     "adj_close": 297.54248
+    },
+    "NVDA": {
+     "close": 26.712,
+     "adj_close": 26.5602
+    },
+    "TSLA": {
+     "close": 361.529999,
+     "adj_close": 361.529999
+    }
+   }
+  },
+  {
+   "n": 5,
+   "date": "2022-05-02",
+   "usd_thb": 34.188999,
+   "prices": {
+    "GOOG": {
+     "close": 117.156998,
+     "adj_close": 115.96711
+    },
+    "AMZN": {
+     "close": 124.5,
+     "adj_close": 124.5
+    },
+    "AAPL": {
+     "close": 157.960007,
+     "adj_close": 154.373749
+    },
+    "META": {
+     "close": 211.130005,
+     "adj_close": 209.127045
+    },
+    "MSFT": {
+     "close": 284.470001,
+     "adj_close": 273.550262
+    },
+    "NVDA": {
+     "close": 19.533001,
+     "adj_close": 19.421995
+    },
+    "TSLA": {
+     "close": 300.980011,
+     "adj_close": 300.980011
+    }
+   }
+  },
+  {
+   "n": 6,
+   "date": "2022-06-01",
+   "usd_thb": 34.231998,
+   "prices": {
+    "GOOG": {
+     "close": 114.137001,
+     "adj_close": 112.977798
+    },
+    "AMZN": {
+     "close": 121.683998,
+     "adj_close": 121.683998
+    },
+    "AAPL": {
+     "close": 148.710007,
+     "adj_close": 145.547302
+    },
+    "META": {
+     "close": 188.639999,
+     "adj_close": 186.850388
+    },
+    "MSFT": {
+     "close": 272.420013,
+     "adj_close": 262.572968
+    },
+    "NVDA": {
+     "close": 18.32,
+     "adj_close": 18.215889
+    },
+    "TSLA": {
+     "close": 246.789993,
+     "adj_close": 246.789993
+    }
+   }
+  },
+  {
+   "n": 7,
+   "date": "2022-07-01",
+   "usd_thb": 35.324001,
+   "prices": {
+    "GOOG": {
+     "close": 109.081001,
+     "adj_close": 107.973145
+    },
+    "AMZN": {
+     "close": 109.559998,
+     "adj_close": 109.559998
+    },
+    "AAPL": {
+     "close": 138.929993,
+     "adj_close": 135.975311
+    },
+    "META": {
+     "close": 160.029999,
+     "adj_close": 158.511826
+    },
+    "MSFT": {
+     "close": 259.579987,
+     "adj_close": 250.197052
+    },
+    "NVDA": {
+     "close": 14.523,
+     "adj_close": 14.443521
+    },
+    "TSLA": {
+     "close": 227.263336,
+     "adj_close": 227.263336
+    }
+   }
+  },
+  {
+   "n": 8,
+   "date": "2022-08-01",
+   "usd_thb": 36.292999,
+   "prices": {
+    "GOOG": {
+     "close": 115.480003,
+     "adj_close": 114.307159
+    },
+    "AMZN": {
+     "close": 135.389999,
+     "adj_close": 135.389999
+    },
+    "AAPL": {
+     "close": 161.509995,
+     "adj_close": 158.075073
+    },
+    "META": {
+     "close": 159.929993,
+     "adj_close": 158.412796
+    },
+    "MSFT": {
+     "close": 278.01001,
+     "adj_close": 267.960938
+    },
+    "NVDA": {
+     "close": 18.441,
+     "adj_close": 18.34008
+    },
+    "TSLA": {
+     "close": 297.276672,
+     "adj_close": 297.276672
+    }
+   }
+  },
+  {
+   "n": 9,
+   "date": "2022-09-01",
+   "usd_thb": 36.622002,
+   "prices": {
+    "GOOG": {
+     "close": 110.550003,
+     "adj_close": 109.427231
+    },
+    "AMZN": {
+     "close": 127.82,
+     "adj_close": 127.82
+    },
+    "AAPL": {
+     "close": 157.960007,
+     "adj_close": 154.815353
+    },
+    "META": {
+     "close": 165.360001,
+     "adj_close": 163.791245
+    },
+    "MSFT": {
+     "close": 260.399994,
+     "adj_close": 251.520142
+    },
+    "NVDA": {
+     "close": 13.937,
+     "adj_close": 13.860728
+    },
+    "TSLA": {
+     "close": 277.160004,
+     "adj_close": 277.160004
+    }
+   }
+  },
+  {
+   "n": 10,
+   "date": "2022-10-03",
+   "usd_thb": 37.823002,
+   "prices": {
+    "GOOG": {
+     "close": 99.300003,
+     "adj_close": 98.291489
+    },
+    "AMZN": {
+     "close": 115.879997,
+     "adj_close": 115.879997
+    },
+    "AAPL": {
+     "close": 142.449997,
+     "adj_close": 139.614075
+    },
+    "META": {
+     "close": 138.610001,
+     "adj_close": 137.295029
+    },
+    "MSFT": {
+     "close": 240.740005,
+     "adj_close": 232.530579
+    },
+    "NVDA": {
+     "close": 12.512,
+     "adj_close": 12.447223
+    },
+    "TSLA": {
+     "close": 242.399994,
+     "adj_close": 242.399994
+    }
+   }
+  },
+  {
+   "n": 11,
+   "date": "2022-11-01",
+   "usd_thb": 38.060001,
+   "prices": {
+    "GOOG": {
+     "close": 90.5,
+     "adj_close": 89.580849
+    },
+    "AMZN": {
+     "close": 96.790001,
+     "adj_close": 96.790001
+    },
+    "AAPL": {
+     "close": 150.649994,
+     "adj_close": 147.650864
+    },
+    "META": {
+     "close": 95.199997,
+     "adj_close": 94.296844
+    },
+    "MSFT": {
+     "close": 228.169998,
+     "adj_close": 220.389221
+    },
+    "NVDA": {
+     "close": 13.543,
+     "adj_close": 13.472886
+    },
+    "TSLA": {
+     "close": 227.820007,
+     "adj_close": 227.820007
+    }
+   }
+  },
+  {
+   "n": 12,
+   "date": "2022-12-01",
+   "usd_thb": 35.07,
+   "prices": {
+    "GOOG": {
+     "close": 101.279999,
+     "adj_close": 100.251358
+    },
+    "AMZN": {
+     "close": 95.5,
+     "adj_close": 95.5
+    },
+    "AAPL": {
+     "close": 148.309998,
+     "adj_close": 145.598572
+    },
+    "META": {
+     "close": 120.440002,
+     "adj_close": 119.297417
+    },
+    "MSFT": {
+     "close": 254.690002,
+     "adj_close": 246.698151
+    },
+    "NVDA": {
+     "close": 17.135,
+     "adj_close": 17.050652
+    },
+    "TSLA": {
+     "close": 194.699997,
+     "adj_close": 194.699997
+    }
+   }
+  },
+  {
+   "n": 13,
+   "date": "2023-01-03",
+   "usd_thb": 34.490002,
+   "prices": {
+    "GOOG": {
+     "close": 89.699997,
+     "adj_close": 88.788986
+    },
+    "AMZN": {
+     "close": 85.82,
+     "adj_close": 85.82
+    },
+    "AAPL": {
+     "close": 125.07,
+     "adj_close": 122.78347
+    },
+    "META": {
+     "close": 124.739998,
+     "adj_close": 123.55661
+    },
+    "MSFT": {
+     "close": 239.580002,
+     "adj_close": 232.062286
+    },
+    "NVDA": {
+     "close": 14.315,
+     "adj_close": 14.244532
+    },
+    "TSLA": {
+     "close": 108.099998,
+     "adj_close": 108.099998
+    }
+   }
+  },
+  {
+   "n": 14,
+   "date": "2023-02-01",
+   "usd_thb": 32.865002,
+   "prices": {
+    "GOOG": {
+     "close": 101.43,
+     "adj_close": 100.399849
+    },
+    "AMZN": {
+     "close": 105.150002,
+     "adj_close": 105.150002
+    },
+    "AAPL": {
+     "close": 145.429993,
+     "adj_close": 142.77124
+    },
+    "META": {
+     "close": 153.119995,
+     "adj_close": 151.667374
+    },
+    "MSFT": {
+     "close": 252.75,
+     "adj_close": 244.819031
+    },
+    "NVDA": {
+     "close": 20.943001,
+     "adj_close": 20.839907
+    },
+    "TSLA": {
+     "close": 181.410004,
+     "adj_close": 181.410004
+    }
+   }
+  },
+  {
+   "n": 15,
+   "date": "2023-03-01",
+   "usd_thb": 35.210999,
+   "prices": {
+    "GOOG": {
+     "close": 90.510002,
+     "adj_close": 89.590752
+    },
+    "AMZN": {
+     "close": 92.169998,
+     "adj_close": 92.169998
+    },
+    "AAPL": {
+     "close": 145.309998,
+     "adj_close": 142.871231
+    },
+    "META": {
+     "close": 173.419998,
+     "adj_close": 171.77478
+    },
+    "MSFT": {
+     "close": 246.270004,
+     "adj_close": 239.139832
+    },
+    "NVDA": {
+     "close": 22.698,
+     "adj_close": 22.586266
+    },
+    "TSLA": {
+     "close": 202.770004,
+     "adj_close": 202.770004
+    }
+   }
+  },
+  {
+   "n": 16,
+   "date": "2023-04-03",
+   "usd_thb": 34.279999,
+   "prices": {
+    "GOOG": {
+     "close": 104.910004,
+     "adj_close": 103.844498
+    },
+    "AMZN": {
+     "close": 102.410004,
+     "adj_close": 102.410004
+    },
+    "AAPL": {
+     "close": 166.169998,
+     "adj_close": 163.381165
+    },
+    "META": {
+     "close": 213.070007,
+     "adj_close": 211.04866
+    },
+    "MSFT": {
+     "close": 287.230011,
+     "adj_close": 278.91394
+    },
+    "NVDA": {
+     "close": 27.965,
+     "adj_close": 27.832064
+    },
+    "TSLA": {
+     "close": 194.770004,
+     "adj_close": 194.770004
+    }
+   }
+  },
+  {
+   "n": 17,
+   "date": "2023-05-01",
+   "usd_thb": 34.130001,
+   "prices": {
+    "GOOG": {
+     "close": 107.709999,
+     "adj_close": 106.616066
+    },
+    "AMZN": {
+     "close": 102.050003,
+     "adj_close": 102.050003
+    },
+    "AAPL": {
+     "close": 169.589996,
+     "adj_close": 166.743729
+    },
+    "META": {
+     "close": 243.179993,
+     "adj_close": 240.873001
+    },
+    "MSFT": {
+     "close": 305.559998,
+     "adj_close": 296.713257
+    },
+    "NVDA": {
+     "close": 28.91,
+     "adj_close": 28.772572
+    },
+    "TSLA": {
+     "close": 161.830002,
+     "adj_close": 161.830002
+    }
+   }
+  },
+  {
+   "n": 18,
+   "date": "2023-06-01",
+   "usd_thb": 34.630001,
+   "prices": {
+    "GOOG": {
+     "close": 124.370003,
+     "adj_close": 123.106857
+    },
+    "AMZN": {
+     "close": 122.769997,
+     "adj_close": 122.769997
+    },
+    "AAPL": {
+     "close": 180.089996,
+     "adj_close": 177.312439
+    },
+    "META": {
+     "close": 272.609985,
+     "adj_close": 270.023804
+    },
+    "MSFT": {
+     "close": 332.579987,
+     "adj_close": 323.656891
+    },
+    "NVDA": {
+     "close": 39.77,
+     "adj_close": 39.580952
+    },
+    "TSLA": {
+     "close": 207.520004,
+     "adj_close": 207.520004
+    }
+   }
+  },
+  {
+   "n": 19,
+   "date": "2023-07-03",
+   "usd_thb": 35.299999,
+   "prices": {
+    "GOOG": {
+     "close": 120.559998,
+     "adj_close": 119.335556
+    },
+    "AMZN": {
+     "close": 130.220001,
+     "adj_close": 130.220001
+    },
+    "AAPL": {
+     "close": 192.460007,
+     "adj_close": 189.491638
+    },
+    "META": {
+     "close": 286.019989,
+     "adj_close": 283.30661
+    },
+    "MSFT": {
+     "close": 337.98999,
+     "adj_close": 328.921692
+    },
+    "NVDA": {
+     "close": 42.412998,
+     "adj_close": 42.215748
+    },
+    "TSLA": {
+     "close": 279.820007,
+     "adj_close": 279.820007
+    }
+   }
+  },
+  {
+   "n": 20,
+   "date": "2023-08-01",
+   "usd_thb": 34.236,
+   "prices": {
+    "GOOG": {
+     "close": 131.889999,
+     "adj_close": 130.550476
+    },
+    "AMZN": {
+     "close": 131.690002,
+     "adj_close": 131.690002
+    },
+    "AAPL": {
+     "close": 195.610001,
+     "adj_close": 192.593048
+    },
+    "META": {
+     "close": 322.709991,
+     "adj_close": 319.648468
+    },
+    "MSFT": {
+     "close": 336.339996,
+     "adj_close": 327.31601
+    },
+    "NVDA": {
+     "close": 46.507,
+     "adj_close": 46.290707
+    },
+    "TSLA": {
+     "close": 261.070007,
+     "adj_close": 261.070007
+    }
+   }
+  },
+  {
+   "n": 21,
+   "date": "2023-09-01",
+   "usd_thb": 35.001999,
+   "prices": {
+    "GOOG": {
+     "close": 136.800003,
+     "adj_close": 135.410629
+    },
+    "AMZN": {
+     "close": 138.119995,
+     "adj_close": 138.119995
+    },
+    "AAPL": {
+     "close": 189.460007,
+     "adj_close": 186.78981
+    },
+    "META": {
+     "close": 296.380005,
+     "adj_close": 293.568268
+    },
+    "MSFT": {
+     "close": 328.660004,
+     "adj_close": 320.519226
+    },
+    "NVDA": {
+     "close": 48.508999,
+     "adj_close": 48.283401
+    },
+    "TSLA": {
+     "close": 245.009995,
+     "adj_close": 245.009995
+    }
+   }
+  },
+  {
+   "n": 22,
+   "date": "2023-10-02",
+   "usd_thb": 36.674,
+   "prices": {
+    "GOOG": {
+     "close": 135.169998,
+     "adj_close": 133.797165
+    },
+    "AMZN": {
+     "close": 129.460007,
+     "adj_close": 129.460007
+    },
+    "AAPL": {
+     "close": 173.75,
+     "adj_close": 171.301239
+    },
+    "META": {
+     "close": 306.820007,
+     "adj_close": 303.909332
+    },
+    "MSFT": {
+     "close": 321.799988,
+     "adj_close": 313.829132
+    },
+    "NVDA": {
+     "close": 44.782001,
+     "adj_close": 44.577404
+    },
+    "TSLA": {
+     "close": 251.600006,
+     "adj_close": 251.600006
+    }
+   }
+  },
+  {
+   "n": 23,
+   "date": "2023-11-01",
+   "usd_thb": 36.099998,
+   "prices": {
+    "GOOG": {
+     "close": 127.57,
+     "adj_close": 126.274368
+    },
+    "AMZN": {
+     "close": 137.0,
+     "adj_close": 137.0
+    },
+    "AAPL": {
+     "close": 173.970001,
+     "adj_close": 171.518097
+    },
+    "META": {
+     "close": 311.850006,
+     "adj_close": 308.891541
+    },
+    "MSFT": {
+     "close": 346.070007,
+     "adj_close": 337.497955
+    },
+    "NVDA": {
+     "close": 42.325001,
+     "adj_close": 42.131638
+    },
+    "TSLA": {
+     "close": 205.660004,
+     "adj_close": 205.660004
+    }
+   }
+  },
+  {
+   "n": 24,
+   "date": "2023-12-01",
+   "usd_thb": 35.257,
+   "prices": {
+    "GOOG": {
+     "close": 133.320007,
+     "adj_close": 131.965973
+    },
+    "AMZN": {
+     "close": 147.029999,
+     "adj_close": 147.029999
+    },
+    "AAPL": {
+     "close": 191.240005,
+     "adj_close": 188.793091
+    },
+    "META": {
+     "close": 324.820007,
+     "adj_close": 321.738464
+    },
+    "MSFT": {
+     "close": 374.51001,
+     "adj_close": 365.974945
+    },
+    "NVDA": {
+     "close": 46.764999,
+     "adj_close": 46.55135
+    },
+    "TSLA": {
+     "close": 238.830002,
+     "adj_close": 238.830002
+    }
+   }
+  },
+  {
+   "n": 25,
+   "date": "2024-01-02",
+   "usd_thb": 34.326,
+   "prices": {
+    "GOOG": {
+     "close": 139.559998,
+     "adj_close": 138.142593
+    },
+    "AMZN": {
+     "close": 149.929993,
+     "adj_close": 149.929993
+    },
+    "AAPL": {
+     "close": 185.639999,
+     "adj_close": 183.264771
+    },
+    "META": {
+     "close": 346.290009,
+     "adj_close": 343.004822
+    },
+    "MSFT": {
+     "close": 370.869995,
+     "adj_close": 362.417786
+    },
+    "NVDA": {
+     "close": 48.167999,
+     "adj_close": 47.952148
+    },
+    "TSLA": {
+     "close": 248.419998,
+     "adj_close": 248.419998
+    }
+   }
+  },
+  {
+   "n": 26,
+   "date": "2024-02-01",
+   "usd_thb": 35.549,
+   "prices": {
+    "GOOG": {
+     "close": 142.710007,
+     "adj_close": 141.260605
+    },
+    "AMZN": {
+     "close": 159.279999,
+     "adj_close": 159.279999
+    },
+    "AAPL": {
+     "close": 186.860001,
+     "adj_close": 184.469193
+    },
+    "META": {
+     "close": 394.779999,
+     "adj_close": 391.034851
+    },
+    "MSFT": {
+     "close": 403.779999,
+     "adj_close": 394.577789
+    },
+    "NVDA": {
+     "close": 63.027,
+     "adj_close": 62.744564
+    },
+    "TSLA": {
+     "close": 188.860001,
+     "adj_close": 188.860001
+    }
+   }
+  },
+  {
+   "n": 27,
+   "date": "2024-03-01",
+   "usd_thb": 35.830002,
+   "prices": {
+    "GOOG": {
+     "close": 138.080002,
+     "adj_close": 136.677612
+    },
+    "AMZN": {
+     "close": 178.220001,
+     "adj_close": 178.220001
+    },
+    "AAPL": {
+     "close": 179.660004,
+     "adj_close": 177.587585
+    },
+    "META": {
+     "close": 502.299988,
+     "adj_close": 498.062622
+    },
+    "MSFT": {
+     "close": 415.5,
+     "adj_close": 406.781525
+    },
+    "NVDA": {
+     "close": 82.278999,
+     "adj_close": 81.910294
+    },
+    "TSLA": {
+     "close": 202.639999,
+     "adj_close": 202.639999
+    }
+   }
+  },
+  {
+   "n": 28,
+   "date": "2024-04-01",
+   "usd_thb": 36.403,
+   "prices": {
+    "GOOG": {
+     "close": 156.5,
+     "adj_close": 154.910553
+    },
+    "AMZN": {
+     "close": 180.970001,
+     "adj_close": 180.970001
+    },
+    "AAPL": {
+     "close": 170.029999,
+     "adj_close": 168.068695
+    },
+    "META": {
+     "close": 491.350006,
+     "adj_close": 487.205017
+    },
+    "MSFT": {
+     "close": 424.570007,
+     "adj_close": 415.661255
+    },
+    "NVDA": {
+     "close": 90.362999,
+     "adj_close": 89.962288
+    },
+    "TSLA": {
+     "close": 175.220001,
+     "adj_close": 175.220001
+    }
+   }
+  },
+  {
+   "n": 29,
+   "date": "2024-05-01",
+   "usd_thb": 37.175999,
+   "prices": {
+    "GOOG": {
+     "close": 165.570007,
+     "adj_close": 163.888443
+    },
+    "AMZN": {
+     "close": 179.0,
+     "adj_close": 179.0
+    },
+    "AAPL": {
+     "close": 169.300003,
+     "adj_close": 167.347122
+    },
+    "META": {
+     "close": 439.190002,
+     "adj_close": 435.485077
+    },
+    "MSFT": {
+     "close": 394.940002,
+     "adj_close": 386.652924
+    },
+    "NVDA": {
+     "close": 83.041,
+     "adj_close": 82.672752
+    },
+    "TSLA": {
+     "close": 179.990005,
+     "adj_close": 179.990005
+    }
+   }
+  },
+  {
+   "n": 30,
+   "date": "2024-06-03",
+   "usd_thb": 36.75,
+   "prices": {
+    "GOOG": {
+     "close": 174.419998,
+     "adj_close": 172.648529
+    },
+    "AMZN": {
+     "close": 178.339996,
+     "adj_close": 178.339996
+    },
+    "AAPL": {
+     "close": 194.029999,
+     "adj_close": 192.051987
+    },
+    "META": {
+     "close": 477.48999,
+     "adj_close": 473.461945
+    },
+    "MSFT": {
+     "close": 413.519989,
+     "adj_close": 405.573273
+    },
+    "NVDA": {
+     "close": 115.0,
+     "adj_close": 114.490028
+    },
+    "TSLA": {
+     "close": 176.289993,
+     "adj_close": 176.289993
+    }
+   }
+  },
+  {
+   "n": 31,
+   "date": "2024-07-01",
+   "usd_thb": 36.669998,
+   "prices": {
+    "GOOG": {
+     "close": 184.490005,
+     "adj_close": 182.824066
+    },
+    "AMZN": {
+     "close": 197.199997,
+     "adj_close": 197.199997
+    },
+    "AAPL": {
+     "close": 216.75,
+     "adj_close": 214.540375
+    },
+    "META": {
+     "close": 504.679993,
+     "adj_close": 500.919373
+    },
+    "MSFT": {
+     "close": 456.730011,
+     "adj_close": 447.952972
+    },
+    "NVDA": {
+     "close": 124.300003,
+     "adj_close": 123.758972
+    },
+    "TSLA": {
+     "close": 209.860001,
+     "adj_close": 209.860001
+    }
+   }
+  },
+  {
+   "n": 32,
+   "date": "2024-08-01",
+   "usd_thb": 35.5,
+   "prices": {
+    "GOOG": {
+     "close": 172.449997,
+     "adj_close": 170.892776
+    },
+    "AMZN": {
+     "close": 184.070007,
+     "adj_close": 184.070007
+    },
+    "AAPL": {
+     "close": 218.360001,
+     "adj_close": 216.133972
+    },
+    "META": {
+     "close": 497.73999,
+     "adj_close": 494.031189
+    },
+    "MSFT": {
+     "close": 417.109985,
+     "adj_close": 409.094299
+    },
+    "NVDA": {
+     "close": 109.209999,
+     "adj_close": 108.73465
+    },
+    "TSLA": {
+     "close": 216.860001,
+     "adj_close": 216.860001
+    }
+   }
+  },
+  {
+   "n": 33,
+   "date": "2024-09-03",
+   "usd_thb": 34.169998,
+   "prices": {
+    "GOOG": {
+     "close": 158.610001,
+     "adj_close": 157.17778
+    },
+    "AMZN": {
+     "close": 176.25,
+     "adj_close": 176.25
+    },
+    "AAPL": {
+     "close": 222.770004,
+     "adj_close": 220.754211
     },
     "META": {
      "close": 511.76001,
