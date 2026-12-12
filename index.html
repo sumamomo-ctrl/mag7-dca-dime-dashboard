@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DCA Magnificent 7 ย้อนหลัง 5 ปี (Dime!)</title>
+<meta name="description" content="จำลองการ DCA หุ้น Magnificent 7 เดือนละ 1,000 บาท ย้อนหลัง 5 ปี รวมค่าธรรมเนียม Dime!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">จำลองย้อนหลัง · ม.ค. 2022 – ธ.ค. 2026</p>
+    <h1>DCA หุ้น Magnificent 7 ย้อนหลัง 5 ปี</h1>
+    <p class="sub">ถ้าลงทุนเดือนละ <span id="heroAmt">1,000</span> บาทต่อหุ้น ในวันทำการแรกของทุกเดือน รวม 60 งวด ผ่าน Dime! โดยคิดค่าธรรมเนียมของ Dime! ด้วย จะได้ผลอย่างไร · ประเมินมูลค่าที่ราคาปิด 11 ธ.ค. 2026</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="panel controls" aria-label="ตัวปรับการจำลอง">
+    <div class="ctrl">
+      <label for="amt">เงิน DCA ต่อเดือน (บาท/หุ้น)</label>
+      <div class="presets" id="presets">
+        <button type="button" data-amt="1000" class="active">1,000</button>
+        <button type="button" data-amt="3000">3,000</button>
+        <button type="button" data-amt="5000">5,000</button>
+        <button type="button" data-amt="10000">10,000</button>
+      </div>
+      <input type="number" id="amt" min="50" step="50" value="1000" inputmode="decimal" aria-label="กำหนดเอง (บาท)">
+      <small>กำหนดเองได้ (ขั้นต่ำ 50 บาท ตามขั้นต่ำของ Dime!)</small>
+    </div>
+
+    <div class="ctrl">
+      <span class="lbl">โหมดค่าธรรมเนียม Dime!</span>
+      <div class="seg" id="feeMode" role="radiogroup">
+        <label><input type="radio" name="fee" value="nofree" checked><span>คิดค่าธรรมเนียมทุกไม้</span></label>
+        <label><input type="radio" name="fee" value="firstfree"><span>ฟรี 1 ไม้แรก/เดือน</span></label>
+        <label><input type="radio" name="fee" value="nofee"><span>ไม่คิดค่าธรรมเนียม</span></label>
+      </div>
+      <small id="feeNote"></small>
+    </div>
+
+    <div class="ctrl">
+      <label for="fx">ส่วนต่างอัตราแลกเปลี่ยน (FX spread): <b id="fxVal">0.00%</b></label>
+      <input type="range" id="fx" min="0" max="1.5" step="0.05" value="0">
+      <small>Dime! ไม่เปิดเผย FX spread จึงตั้งต้นที่ 0% (ใช้อัตราตลาด) · เป็นเพียงสมมติฐานเพื่อทดสอบความอ่อนไหว</small>
+    </div>
+
+    <div class="ctrl">
+      <span class="lbl">มุมมองผลตอบแทน</span>
+      <div class="seg" id="retMode" role="radiogroup">
+        <label><input type="radio" name="ret" value="price" checked><span>Price Return (ราคาปิด)</span></label>
+        <label><input type="radio" name="ret" value="total"><span>Total Return (รวมปันผล)</span></label>
+      </div>
+      <small>Price Return ไม่รวมเงินปันผล · Total Return สมมติว่านำปันผลกลับไปลงทุนซ้ำ (ประมาณการจาก Adj Close)</small>
+    </div>
+  </section>
+
+  <section class="kpis" id="kpis" aria-label="ภาพรวม"></section>
+
+  <section class="panel">
+    <div class="sec-head">
+      <h2>เปรียบเทียบทั้ง 7 หุ้น</h2>
+      <p class="hint">คลิกหัวตารางเพื่อเรียงลำดับ</p>
+    </div>
+    <div class="table-wrap">
+      <table id="tbl">
+        <thead><tr>
+          <th data-k="ticker">หุ้น</th>
+          <th data-k="invested" class="num">เงินลงทุน (บาท)</th>
+          <th data-k="fees" class="num">ค่าธรรมเนียม (บาท)</th>
+          <th data-k="shares" class="num">จำนวนหุ้น</th>
+          <th data-k="avg" class="num">ต้นทุนเฉลี่ย (USD)</th>
+          <th data-k="price" class="num">ราคาล่าสุด (USD)</th>
+          <th data-k="value" class="num">มูลค่าสุดท้าย (บาท)</th>
+          <th data-k="pl" class="num">กำไร/ขาดทุน (บาท)</th>
+          <th data-k="plpct" class="num">กำไร/ขาดทุน (%)</th>
+        </tr></thead>
+        <tbody></tbody>
+        <tfoot></tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="sec-head">
+      <h2>กราฟเปรียบเทียบมูลค่าพอร์ตทั้ง 7 หุ้น</h2>
+      <p class="hint" id="cmpHint"></p>
+    </div>
+    <div class="chart-box tall"><canvas id="cmpChart"></canvas></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <h2>กราฟแยกแต่ละหุ้น</h2>
+      <p class="hint">มูลค่าพอร์ต (บาท) เทียบกับเงินต้นสะสม (บาท) ในแต่ละเดือน</p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="panel method">
+    <h2>วิธีคิดค่าธรรมเนียม Dime! และที่มาของข้อมูล</h2>
+    <div class="method-grid">
+      <div>
+        <h3>ค่าธรรมเนียม Dime! (หุ้นสหรัฐฯ)</h3>
+        <ul>
+          <li>ค่าคอมมิชชัน <b>0.15%</b> ของมูลค่าซื้อขาย (หุ้นราคา ≥ 6.67 USD) + <b>VAT 7%</b> ของค่าคอมมิชชัน ปัดเศษเป็น 2 ตำแหน่งในสกุล USD</li>
+          <li>ค่าคอมมิชชันขั้นต่ำ <b>0.01 USD</b> ต่อรายการ และค่าธรรมเนียม CAT <b>0.000003 USD</b> ต่อหุ้น</li>
+          <li>สิทธิ์เทรดฟรี <b>1 ครั้ง/เดือน</b> (นับรวมหุ้นไทย หุ้นสหรัฐฯ และออปชัน) · ในโหมด “ฟรี 1 ไม้แรก/เดือน” สมมติว่าไม้แรกของเดือนคือ GOOG</li>
+          <li>Dime! ไม่ได้ระบุชัดว่าสิทธิ์เทรดฟรีใช้กับคำสั่ง DCA อัตโนมัติได้หรือไม่ จึงตั้งค่าเริ่มต้นเป็น “คิดค่าธรรมเนียมทุกไม้”</li>
+          <li>ค่า SEC fee และ TAF เก็บเฉพาะตอนขาย แบบจำลองนี้ถือยาวไม่ขาย จึงไม่คิด</li>
+          <li>ใช้ตารางค่าธรรมเนียมปัจจุบัน (ธ.ค. 2026) กับทั้ง 60 เดือน</li>
+        </ul>
+      </div>
+      <div>
+        <h3>ข้อมูลและช่วงเวลา</h3>
+        <ul>
+          <li>ซื้อวันทำการแรกของตลาดสหรัฐฯ ในแต่ละเดือน ตั้งแต่ <b>3 ม.ค. 2022</b> ถึง <b>1 ธ.ค. 2026</b> รวม 60 งวด</li>
+          <li>ประเมินมูลค่าที่ราคาปิด <b>11 ธ.ค. 2026</b> อัตราแลกเปลี่ยน <b>34.07 บาท/USD</b></li>
+          <li>ราคาหุ้นและอัตราแลกเปลี่ยน USD/THB จาก Yahoo Finance (ราคาปรับการแตกพาร์แล้ว)</li>
+          <li>ต้นทุนเฉลี่ย (USD) = เงิน USD สุทธิที่ลงทุน ÷ จำนวนหุ้นที่ได้ · จำนวนหุ้นเป็นแบบเศษหุ้น</li>
+          <li>ข้อมูลนี้เป็นการจำลองย้อนหลังเพื่อการศึกษา ไม่ใช่คำแนะนำการลงทุน ผลตอบแทนในอดีตไม่ได้รับประกันผลในอนาคต</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><p>ข้อมูล ณ ราคาปิด 11 ธ.ค. 2026 · สร้างเมื่อ 12 ธ.ค. 2026</p></footer>
+
+<script src="app.js"></script>
+</body>
+</html>
